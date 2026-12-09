@@ -165,3 +165,119 @@ Develop a model that achieves reliable and stable predictive performance across 
 Numerical acceptance thresholds shall be established after data understanding and baseline evaluation, using development data only. These thresholds shall be finalized before final model optimization and independent test evaluation.
 
 Meeting these criteria does not establish clinical validity or suitability for clinical deployment.
+
+## 2. Problem Definition
+
+### 2.1 Learning Paradigm
+
+**Supervised Learning**
+
+The project adopts a supervised learning approach, as the intended dataset contains numerical input features associated with known diagnostic labels (benign or malignant).
+
+The model will learn the relationship between input features and their corresponding labels to predict the classification of previously unseen breast tumor samples.
+
+### 2.2 Problem Type
+
+**Binary Classification**
+
+The project is formulated as a supervised binary classification problem, where each breast tumor sample belongs to one of two mutually exclusive classes:
+
+- Benign
+- Malignant
+
+Although the input features are numerical, the target variable is categorical.
+
+The model may provide estimated class probabilities in addition to the predicted class. Probability estimation does not change the classification nature of the problem.
+
+### 2.3 Target Definition
+
+**Target Variable**
+
+The target variable represents the known diagnostic classification of each breast tumor sample.
+
+**Target Type**
+
+Binary categorical variable.
+
+**Target Encoding**
+
+| Class | Encoded Value |
+|---|---:|
+| Benign | 0 |
+| Malignant | 1 |
+
+**Positive Class**
+
+Malignant (1) is designated as the positive class because detecting malignant tumors is the primary predictive priority of the project.
+
+**Negative Class**
+
+Benign (0) is designated as the negative class.
+
+**Encoding Consistency**
+
+The original dataset encoding shall be verified before applying any transformations. The adopted class mapping must remain consistent throughout training, evaluation, model persistence, and inference.
+
+
+### 2.4 Inputs and Outputs
+
+**Input Features (X)**
+
+Numerical features extracted from breast tumor samples, potentially including radius, texture, perimeter, area, smoothness, and other relevant measurements.
+
+The final feature set shall be determined after data understanding, exploratory data analysis, and feature engineering.
+
+**Target Variable (y)**
+
+The diagnostic classification of each breast tumor sample:
+
+- 0 — Benign
+- 1 — Malignant
+
+**Excluded Features**
+
+- Personal and sample identifiers that are not appropriate for prediction.
+- The target variable.
+- Features that introduce data leakage or contain information unavailable at inference time.
+
+**Model Outputs**
+
+- Predicted class: Benign (0) or Malignant (1).
+- Estimated class probabilities for research and analysis.
+
+**Input Consistency**
+
+New samples must conform to the expected feature schema and undergo the same fitted preprocessing transformations used during model development.
+
+**Data Leakage Prevention**
+
+The target variable must remain separate from the input features throughout model training, validation, testing, and inference.
+
+
+### 2.5 Evaluation Metrics
+
+The model shall be evaluated using the following binary classification metrics, with malignant (1) designated as the positive class:
+
+| Metric | Purpose | Priority |
+|---|---|---|
+| Recall (Sensitivity) | Measure the proportion of correctly identified malignant samples. | Primary |
+| Specificity | Measure the proportion of correctly identified benign samples. | High |
+| Precision | Measure the proportion of correct malignant predictions. | High |
+| ROC-AUC | Evaluate the model's discrimination ability across decision thresholds. | High |
+| PR-AUC | Evaluate the precision-recall trade-off across decision thresholds. | High |
+| F1-Score | Measure the harmonic mean of precision and recall. | Supporting |
+| Accuracy | Measure the overall proportion of correct predictions. | Supporting |
+| Confusion Matrix | Analyze true positives, true negatives, false positives, and false negatives. | Essential |
+
+**Evaluation Strategy**
+
+- Prioritize malignant-class recall while maintaining acceptable specificity and precision.
+- Evaluate all candidate models under consistent experimental conditions.
+- Analyze both false negatives and false positives.
+- Use cross-validation during model development and selection.
+- Reserve the independent test set for final evaluation.
+- Establish numerical acceptance thresholds using development data before final model optimization and independent testing.
+
+**Model Selection Principle**
+
+The final model shall not be selected solely on accuracy. Selection shall consider predictive performance, error severity, generalization, stability, interpretability, and computational efficiency.
