@@ -37,5 +37,3 @@ def load_data() -> pd.DataFrame:
     )
 
     return df
-
-
